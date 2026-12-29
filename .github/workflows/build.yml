@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-ipa:
-    runs-on: macos-13
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
