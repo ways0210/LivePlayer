@@ -89,10 +89,11 @@ struct RootView: View {
     // MARK: - 播放
 
     private func videoCard(_ player: AVPlayer) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Color.black
-                .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                .overlay { VideoSurface(player: player) }
+        let w = max(200, UIScreen.main.bounds.width - 28)
+        return VStack(alignment: .leading, spacing: 8) {
+            VideoSurface(player: player)
+                .frame(width: w, height: w * 9.0 / 16.0)
+                .background(Color.black)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             if !playerNote.isEmpty {
                 Text(playerNote)
@@ -365,6 +366,8 @@ struct VideoSurface: UIViewControllerRepresentable {
         vc.player = player
         vc.showsPlaybackControls = true
         vc.videoGravity = .resizeAspect
+        vc.view.backgroundColor = .black
+        vc.updatesNowPlayingInfoCenter = false
         return vc
     }
 
