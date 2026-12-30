@@ -34,6 +34,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsArbitraryLoadsInWebContent: true
+        NSLocalNetworkUsageDescription: 本机代理要开一个 127.0.0.1 的转发服务来带 User-Agent 和 Referer，仅在本机内生效。
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft

@@ -6,7 +6,7 @@ struct RootView: View {
     @State private var input = "https://ldncctvcpudbyte.volcfcdn.com/ldncctvcpud/udrmldcctv1_1/index.m3u8?BR=ud"
     @State private var sources: [LiveSource] = []
     @State private var reports: [UUID: [RequestMode: ProbeReport]] = [:]
-    @State private var mode: RequestMode = .proxy
+    @State private var mode: RequestMode = .direct
     @State private var selected: LiveSource?
     @State private var player: AVPlayer?
     @State private var playerNote = ""
